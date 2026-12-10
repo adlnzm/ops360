@@ -1,0 +1,13 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V1-01|Inactive replacement policy rejected|ERR 50205|ERR 50205: Replacement policy is inactive.|PASS
+V1-02|Expired replacement policy rejected|ERR 50206|ERR 50206: Replacement policy is not effective at the requested effective time.|PASS
+V1-03|Future-effective replacement policy rejected|ERR 50206|ERR 50206: Replacement policy is not effective at the requested effective time.|PASS
+V1-04|Same-policy replacement rejected|ERR 50203|ERR 50203: Replacement policy is the same as the current policy.|PASS
+V1-05|Replacement policy on a different business calendar rejected|ERR 50207|ERR 50207: Replacement policy uses a different business calendar.|PASS
+V1-06|Effective time before SLA start rejected|ERR 50208|ERR 50208: Effective time precedes the SLA start.|PASS
+V1-07|Future effective time rejected|ERR 50209|ERR 50209: Effective time cannot be in the future.|PASS
+V1-08|Effective time equal to current history start (invalid chronology) rejected|ERR 50210|ERR 50210: Effective time must be after the current policy-history row became effective.|PASS
+V1-09|Blank change reason rejected|ERR 50211|ERR 50211: A change reason is required.|PASS
+V1-10|Change on a resolved case rejected|ERR 50202|ERR 50202: Policy changes are not supported for completed or cancelled cases.|PASS
+V1-11|CONTROL: valid change succeeds and recalculates the pending deadline|hist=2;prevTo=2026-03-01 10:00:00;cur=POL-HIGH-V1;resDue=2026-03-01 16:00:00;origResDue=2026-03-02 08:00:00|hist=2;prevTo=2026-03-01 10:00:00;cur=POL-HIGH-V1;resDue=2026-03-01 16:00:00;origResDue=2026-03-02 08:00:00|PASS

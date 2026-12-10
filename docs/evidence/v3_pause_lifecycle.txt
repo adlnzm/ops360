@@ -1,0 +1,20 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V3-01|Pending pause excluded from elapsed time|paused=0;due=2026-03-02 08:00:00|paused=0;due=2026-03-02 08:00:00|PASS
+V3-02|Rejected pause excluded from elapsed time|paused=0;due=2026-03-02 08:00:00|paused=0;due=2026-03-02 08:00:00|PASS
+V3-03|Approved open pause capped at as-of; deadline extended|paused=5400;flag=1;due=2026-03-02 09:30:00|paused=5400;flag=1;due=2026-03-02 09:30:00|PASS
+V3-04|Resumed pause uses actual duration; original deadline preserved|paused=7200;flag=0;due=2026-03-02 10:00:00;orig=2026-03-02 08:00:00|paused=7200;flag=0;due=2026-03-02 10:00:00;orig=2026-03-02 08:00:00|PASS
+V3-05|Overlapping pauses are not double-counted|paused=10800;due=2026-03-02 11:00:00|paused=10800;due=2026-03-02 11:00:00|PASS
+V3-06|Pause across a Fri/Sat weekend counts only business time|paused=10800;due=2026-03-08 11:00:00|paused=10800;due=2026-03-08 11:00:00|PASS
+V3-07|Resuming a pending pause rejected|ERR 50322|ERR 50322: Only an approved pause can be resumed.|PASS
+V3-08|Duplicate resumption rejected|ERR 50323|ERR 50323: This pause has already been resumed.|PASS
+V3-09|Resumption before pause start rejected|ERR 50324|ERR 50324: Resumption cannot precede the pause start.|PASS
+V3-10|Resumption in the future rejected|ERR 50325|ERR 50325: Resumption time cannot be in the future.|PASS
+V3-11|Approving an already-approved pause rejected|ERR 50312|ERR 50312: Only a pending pause can be approved.|PASS
+V3-12|Pause starting before SLA start rejected|ERR 50304|ERR 50304: Pause cannot start before the SLA start.|PASS
+V3-13|Pause starting in the future rejected|ERR 50305|ERR 50305: Pause start cannot be in the future.|PASS
+V3-14|Duplicate pause request rejected|ERR 50307|ERR 50307: A pause with the same scope and start already exists.|PASS
+V3-15|Resuming a rejected pause rejected|ERR 50322|ERR 50322: Only an approved pause can be resumed.|PASS
+V3-16|Resume after the case was resolved: stored outcome/deadline NOT recalculated; pause record closed|RES=MET;due=2026-03-02 09:00:00;pausedSec=3600;flag=0;resumedAt=2026-03-01 12:00:00|RES=MET;due=2026-03-02 09:00:00;pausedSec=3600;flag=0;resumedAt=2026-03-01 12:00:00|PASS
+V3-17|Approval refused when the clock had already breached before the pause start|ERR 50313|ERR 50313: The SLA clock in scope is no longer pending (met or breached before the pause start).|PASS
+V3-18|Approval/rejection attribution and timestamps recorded|status=APPROVED;by=EMP-0003;at=2026-03-01 11:00:00;reqBy=EMP-0001|status=APPROVED;by=EMP-0003;at=2026-03-01 11:00:00;reqBy=EMP-0001|PASS

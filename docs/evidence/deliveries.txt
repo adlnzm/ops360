@@ -1,0 +1,12 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+DL-01|Happy path: assign, out for delivery, delivered|status=DELIVERED;attempts=1;order=DELIVERED;events=3|status=DELIVERED;attempts=1;order=DELIVERED;events=3|PASS
+DL-02|Delivering without going out for delivery rejected|ERR 50822|ERR 50822: This delivery event is not allowed in the current delivery status.|PASS
+DL-03|Failure without a reason rejected|ERR 50823|ERR 50823: A failure reason is required.|PASS
+DL-04|Failed attempt then successful retry counts two attempts|status=DELIVERED;attempts=2;order=DELIVERED;events=5|status=DELIVERED;attempts=2;order=DELIVERED;events=5|PASS
+DL-05|Non-driver cannot be assigned to a delivery|ERR 50812|ERR 50812: Driver not found, inactive, or not a driver.|PASS
+DL-06|Event earlier than the previous event rejected|ERR 50824|ERR 50824: Event time precedes the previous delivery event.|PASS
+DL-07|Second delivery for the same order rejected|ERR 50802|ERR 50802: A delivery already exists for this order.|PASS
+DL-08|Delivery after FAILED without retry rejected|ERR 50822|ERR 50822: This delivery event is not allowed in the current delivery status.|PASS
+DL-09|Assignment of a finished delivery rejected|ERR 50813|ERR 50813: Delivery is already final.|PASS
+DL-10|Merchant performance view reconciles (late delivery counted)|diff=0;late>=1|diff=0;late>=1|PASS

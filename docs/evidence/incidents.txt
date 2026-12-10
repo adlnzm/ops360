@@ -1,0 +1,12 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+IN-01|One incident affecting two cases|links=2|links=2|PASS
+IN-02|Root cause refused without a completed investigation|ERR 50743|ERR 50743: A completed investigation is required before setting the root cause.|PASS
+IN-03|Closure refused without a primary root cause|ERR 50783|ERR 50783: A primary root cause is required before closure.|PASS
+IN-04|Full lifecycle: investigate, root cause, factor, corrective action, close|status=CLOSED;rc=RC-DRIVER-DELAY;factors=1;actions=1|status=CLOSED;rc=RC-DRIVER-DELAY;factors=1;actions=1|PASS
+IN-05|Open action blocks closure|ERR 50785|ERR 50785: All actions must be completed or cancelled before closure.|PASS
+IN-06|Duplicate contributing factor rejected|ERR 50752|ERR 50752: Factor already recorded for this incident.|PASS
+IN-07|Linking the same case twice rejected|ERR 50713|ERR 50713: Case is already linked to this incident.|PASS
+IN-08|Reported time before occurrence rejected|ERR 50703|ERR 50703: Reported time cannot precede the occurrence time.|PASS
+IN-09|Closure needs a corrective (not only preventive) action|ERR 50784|ERR 50784: At least one corrective action is required before closure.|PASS
+IN-10|Recurring incidents (same root cause + merchant) surface in the recurrence view|recurring=1|recurring=1|PASS

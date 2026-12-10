@@ -1,0 +1,14 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V4-01|Resolution before deadline: MET; first response untouched; deadline unchanged|FR=MET;RES=MET;completed=2026-03-01 11:00:00;due=2026-03-02 08:00:00;breaches=0;case=RESOLVED|FR=MET;RES=MET;completed=2026-03-01 11:00:00;due=2026-03-02 08:00:00;breaches=0;case=RESOLVED|PASS
+V4-02|Late resolution: MET_LATE; breach recorded at due time and closed on completion|RES=MET_LATE;completed=2026-03-02 10:00:00;breaches=1;breachStatus=CLOSED_ON_COMPLETION;breachAt=2026-03-02 08:00:00|RES=MET_LATE;completed=2026-03-02 10:00:00;breaches=1;breachStatus=CLOSED_ON_COMPLETION;breachAt=2026-03-02 08:00:00|PASS
+V4-03|Closure after resolution leaves the SLA outcome unchanged|case=CLOSED;RES=MET;closedAt=2026-03-01 12:00:00|case=CLOSED;RES=MET;closedAt=2026-03-01 12:00:00|PASS
+V4-04|Cancellation: pending clocks become NOT_APPLICABLE|FR=NOT_APPLICABLE;RES=NOT_APPLICABLE;breaches=0|FR=NOT_APPLICABLE;RES=NOT_APPLICABLE;breaches=0|PASS
+V4-05|Reopen then resolve again: first resolution outcome retained|case=RESOLVED;reopen=1;RES=MET;completed=2026-03-01 11:00:00|case=RESOLVED;reopen=1;RES=MET;completed=2026-03-01 11:00:00|PASS
+V4-06|Pause request after resolution rejected (no inappropriate recalculation)|ERR 50306|ERR 50306: The SLA clock in scope is already met, breached or not applicable; it cannot be paused.|PASS
+V4-07|Closed case cannot be reopened|ERR 50511|ERR 50511: This status transition is not allowed.|PASS
+V4-08|NEW cannot jump straight to RESOLVED|ERR 50511|ERR 50511: This status transition is not allowed.|PASS
+V4-09|Resolution without a summary rejected|ERR 50512|ERR 50512: A resolution summary is required.|PASS
+V4-10|Cancellation without a reason rejected|ERR 50513|ERR 50513: A cancellation reason is required.|PASS
+V4-11|Breached then cancelled: clock stays BREACHED, breach closed on cancellation|FR=BREACHED;RES=NOT_APPLICABLE;breachStatus=CLOSED_ON_CANCELLATION|FR=BREACHED;RES=NOT_APPLICABLE;breachStatus=CLOSED_ON_CANCELLATION|PASS
+V4-12|Status history records every transition|history=4|history=4|PASS

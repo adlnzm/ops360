@@ -1,0 +1,66 @@
+-- ===========================================================================================================
+-- ServiceOps360 Power BI measures (DAX). Table names assume Import of: FactCaseSLA = rpt.vw_CaseSLADetail, FactDelivery = rpt.vw_FactDelivery,
+-- FactIncident = rpt.vw_FactIncident, FactAction = rpt.vw_FactAction, BridgeIncidentFactor = rpt.vw_BridgeIncidentFactor,
+-- FactBacklogDaily = rpt.vw_BacklogDaily, DimDate = rpt.vw_DimDate.  SLA outcomes are computed in SQL Server; DAX only counts them.
+-- STATUS: written, NOT yet executed in Power BI Desktop. Reconcile every measure with scripts/Validate-DemoData.sql section 8.
+-- ===========================================================================================================
+
+-- ---------- Volume / backlog ----------
+Total Cases            = COUNTROWS ( FactCaseSLA )
+Open Cases             = CALCULATE ( [Total Cases], FactCaseSLA[IsOpenCase] = 1 )
+Resolved Cases         = CALCULATE ( [Total Cases], FactCaseSLA[CaseStatus] IN { "RESOLVED", "CLOSED" } )
+Unassigned Open Cases  = CALCULATE ( [Total Cases], FactCaseSLA[IsUnassigned] = 1 )
+New Cases              = CALCULATE ( [Total Cases], USERELATIONSHIP ( FactCaseSLA[CreatedDateKey], DimDate[DateKey] ) )
+Resolved In Period     = CALCULATE ( COUNTROWS ( FactCaseSLA ), NOT ISBLANK ( FactCaseSLA[ResolvedDateKey] ), USERELATIONSHIP ( FactCaseSLA[ResolvedDateKey], DimDate[DateKey] ) )
+-- Historical backlog comes ONLY from the status-history reconstruction view (never from current-state flags):
+Backlog (end of day)   = SUM ( FactBacklogDaily[OpenBacklogCases] )     -- use with DimDate on the axis; days with 0 backlog have no row
+
+-- ---------- First response (denominator = MET + MET_LATE + BREACHED; PENDING and NOT_APPLICABLE excluded) ----------
+FR Measured            = CALCULATE ( [Total Cases], FactCaseSLA[FirstResponseStatus] IN { "MET", "MET_LATE", "BREACHED" } )
+FR Met Count           = CALCULATE ( [Total Cases], FactCaseSLA[FirstResponseStatus] = "MET" )
+FR Late Count          = CALCULATE ( [Total Cases], FactCaseSLA[FirstResponseStatus] = "MET_LATE" )
+FR Breached Count      = CALCULATE ( [Total Cases], FactCaseSLA[FirstResponseStatus] = "BREACHED" )
+FR Compliance %        = DIVIDE ( [FR Met Count], [FR Measured] )
+FR Miss Rate %         = DIVIDE ( [FR Late Count] + [FR Breached Count], [FR Measured] )
+
+-- ---------- Resolution ----------
+Res Measured           = CALCULATE ( [Total Cases], FactCaseSLA[ResolutionStatus] IN { "MET", "MET_LATE", "BREACHED" } )
+Res Met Count          = CALCULATE ( [Total Cases], FactCaseSLA[ResolutionStatus] = "MET" )
+-- METRIC 1  Resolution Late Count: resolved, but AFTER the deadline (ResolutionStatus = MET_LATE). Excludes BREACHED.
+Resolution Late Count      = CALCULATE ( [Total Cases], FactCaseSLA[ResolutionStatus] = "MET_LATE" )
+-- METRIC 2  Resolution Breached Count: deadline passed and not resolved (ResolutionStatus = BREACHED). Excludes MET_LATE.
+Resolution Breached Count  = CALCULATE ( [Total Cases], FactCaseSLA[ResolutionStatus] = "BREACHED" )
+Open Resolution Breaches   = CALCULATE ( [Total Cases], FactCaseSLA[OpenResolutionBreach] = 1 )              -- breach row still OPEN (live)
+Historical Resolution Breaches = [Resolution Breached Count] - [Open Resolution Breaches]                      -- e.g. breached then cancelled
+Resolution Compliance %    = DIVIDE ( [Res Met Count], [Res Measured] )
+-- RENAMED from "Breach Rate %": 1 - compliance = (MET_LATE + BREACHED) / measured. That is a MISS rate, not a breach rate.
+Resolution SLA Miss Rate % = DIVIDE ( [Resolution Late Count] + [Resolution Breached Count], [Res Measured] )
+Resolution Breach Rate %   = DIVIDE ( [Resolution Breached Count], [Res Measured] )                            -- true breach rate (BREACHED only)
+
+Avg Resolution Business Hours = DIVIDE ( AVERAGEX ( FILTER ( FactCaseSLA, NOT ISBLANK ( FactCaseSLA[ResolutionBusinessSeconds] ) ), FactCaseSLA[ResolutionBusinessSeconds] ), 3600 )
+Avg First Response Business Minutes = DIVIDE ( AVERAGEX ( FILTER ( FactCaseSLA, NOT ISBLANK ( FactCaseSLA[FirstResponseBusinessSeconds] ) ), FactCaseSLA[FirstResponseBusinessSeconds] ), 60 )
+Total Pause Hours      = DIVIDE ( SUM ( FactCaseSLA[ResolutionPausedSeconds] ), 3600 )
+
+-- ---------- Delivery ----------
+Total Deliveries       = COUNTROWS ( FactDelivery )
+Eligible Completed Deliveries = CALCULATE ( [Total Deliveries], FactDelivery[IsEligibleCompleted] = 1 )      -- DELIVERED + FAILED + RETURNED
+Delivered Count        = CALCULATE ( [Total Deliveries], FactDelivery[IsDelivered] = 1 )
+Failed Or Returned     = CALCULATE ( [Total Deliveries], FactDelivery[IsFailedOrReturned] = 1 )
+Late Deliveries        = CALCULATE ( [Total Deliveries], FactDelivery[IsLateDelivered] = 1 )
+Delivery Success Rate %   = DIVIDE ( [Delivered Count], [Eligible Completed Deliveries] )                    -- outcome only
+-- METRIC 3  On-Time Delivery Rate % = on-time deliveries / eligible completed deliveries x 100 (DAX % format). On time = DELIVERED and DeliveredAt <= PromisedAt.
+On-Time Deliveries     = CALCULATE ( [Total Deliveries], FactDelivery[IsOnTime] = 1 )
+On-Time Delivery Rate % = DIVIDE ( [On-Time Deliveries], [Eligible Completed Deliveries] )
+Delivery Attempts      = SUM ( FactDelivery[AttemptCount] )
+Avg Delivery Duration (min) = AVERAGE ( FactDelivery[OrderToDeliveryMinutes] )
+
+-- ---------- Incidents and actions ----------
+Incidents              = COUNTROWS ( FactIncident )
+Open Incidents         = CALCULATE ( [Incidents], FactIncident[IncidentStatus] <> "CLOSED" )
+Affected Cases         = SUM ( FactIncident[AffectedCaseCount] )               -- safe: one row per incident
+Recurring Incidents    = CALCULATE ( [Incidents], FactIncident[IsRecurringIncident] = 1 )
+Contributing Factor Count = COUNTROWS ( BridgeIncidentFactor )                  -- use the bridge for factor analysis, never FactIncident
+Actions                = COUNTROWS ( FactAction )
+Open Actions           = CALCULATE ( [Actions], FactAction[IsOpen] = 1 )
+Overdue Actions        = CALCULATE ( [Actions], FactAction[IsOverdue] = 1 )    -- open/in-progress and past due; completed actions never count
+Completed Late Actions = CALCULATE ( [Actions], FactAction[IsCompletedLate] = 1 )

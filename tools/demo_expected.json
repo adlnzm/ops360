@@ -1,0 +1,61 @@
+{
+ "cases": 300,
+ "assignments": 359,
+ "comms": 513,
+ "pauses": 57,
+ "breaches": 47,
+ "orders": 180,
+ "deliveries": 180,
+ "events": 564,
+ "incidents": 40,
+ "links": 63,
+ "investigations": 37,
+ "actions": 79,
+ "factors": 62,
+ "pause_by": {
+  "completed": 31,
+  "rejected": 10,
+  "open": 12,
+  "pending": 4
+ },
+ "delivered": 142,
+ "on_time": 95,
+ "delivered_late": 47,
+ "eligible": 168,
+ "on_time_rate": 56.55,
+ "success_rate": 84.52,
+ "overdue_actions": 12,
+ "fr": {
+  "MET": 248,
+  "MET_LATE": 14,
+  "BREACHED": 9,
+  "NOT_APPLICABLE": 13,
+  "PENDING": 16
+ },
+ "res": {
+  "MET": 170,
+  "MET_LATE": 12,
+  "NOT_APPLICABLE": 22,
+  "PENDING": 84,
+  "BREACHED": 12
+ },
+ "status": {
+  "CLOSED": 134,
+  "CANCELLED": 22,
+  "REOPENED": 8,
+  "PENDING_CUSTOMER": 20,
+  "RESOLVED": 40,
+  "IN_PROGRESS": 28,
+  "OPEN": 30,
+  "NEW": 18
+ },
+ "inc_status": {
+  "CLOSED": 20,
+  "RCA_COMPLETE": 9,
+  "INVESTIGATING": 8,
+  "OPEN": 3
+ },
+ "paused_cases": 27,
+ "policy_cases": 6,
+ "open_backlog_cases": 104
+}

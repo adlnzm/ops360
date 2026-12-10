@@ -1,0 +1,10 @@
+MED FR due         2026-03-01 09:00:00
+MED RES due        2026-03-02 08:00:00
+HIGH RES due       2026-03-01 16:00:00
+HIGH FR due        2026-03-01 08:30:00
+open pause 10:00-11:30 secs 5400 due 2026-03-02 09:30:00
+resumed 10-12 secs 7200 due 2026-03-02 10:00:00
+overlap secs 10800 due 2026-03-02 11:00:00
+Thu case res due   2026-03-08 08:00:00 | pause across weekend secs 10800 due 2026-03-08 11:00:00
+resolved-while-paused secs 3600 due 2026-03-02 09:00:00
+Fri-created FR due 2026-03-08 05:00:00 RES due 2026-03-08 17:00:00

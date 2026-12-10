@@ -1,0 +1,4 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+IT-01|End-to-end journey: delivery problem -> case -> SLA -> assignment -> communication -> pause/resume -> incident -> root cause -> action -> resolve/close|case=CLOSED;FR=MET;RES=MET;resDue=2026-03-02 10:00:00;pausedSec=7200;incident=CLOSED;linkedCases=1;delivery=DELIVERED;audit=1|case=CLOSED;FR=MET;RES=MET;resDue=2026-03-02 10:00:00;pausedSec=7200;incident=CLOSED;linkedCases=1;delivery=DELIVERED;audit=1|PASS
+IT-02|A rejected operation leaves SLA state and audit trail unchanged (failure atomicity for validation failures)|err=50205;hist=1;changeEvents=0|err=50205;hist=1;changeEvents=0|PASS

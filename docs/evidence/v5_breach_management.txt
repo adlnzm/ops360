@@ -1,0 +1,11 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V5-01|First-response breach recorded at due time|FR=BREACHED;RES=PENDING;breaches=1;at=2026-03-01 09:00:00;status=OPEN|FR=BREACHED;RES=PENDING;breaches=1;at=2026-03-01 09:00:00;status=OPEN|PASS
+V5-02|Resolution breach recorded with correct type and time|RES=BREACHED;breaches=1;type=RESOLUTION;at=2026-03-02 08:00:00|RES=BREACHED;breaches=1;type=RESOLUTION;at=2026-03-02 08:00:00|PASS
+V5-03|Repeated evaluation creates no duplicate breach|breaches=1|breaches=1|PASS
+V5-04|Evaluating exactly at the deadline is not a breach|FR=PENDING;breaches=0|FR=PENDING;breaches=0|PASS
+V5-05|Late SLA assignment: both deadlines already passed are recorded immediately|FR=BREACHED;RES=BREACHED;breaches=2;frAt=2026-03-01 09:00:00;resAt=2026-03-02 08:00:00|FR=BREACHED;RES=BREACHED;breaches=2;frAt=2026-03-01 09:00:00;resAt=2026-03-02 08:00:00|PASS
+V5-06|Breach references the policy-history row in force|match=1|match=1|PASS
+V5-07|Clock under an open approved pause is not breached|RES=PENDING;flag=1;breaches=0|RES=PENDING;flag=1;breaches=0|PASS
+V5-08|Database blocks a duplicate breach row even if inserted manually|ERR 2627|ERR 2627: Violation of UNIQUE KEY constraint 'UQ_CSB_OnePerType'. Cannot insert duplicate key in object 'sla.CaseSLABreaches'. The duplicate key value is (292, FIRST_RESPONSE).|PASS
+V5-09|Evaluating all cases (NULL id) is safe and does not error|ok|ok|PASS

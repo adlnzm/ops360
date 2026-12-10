@@ -1,0 +1,10 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+CL-01|Unknown category rejected|ERR 50502|ERR 50502: Category not found or inactive.|PASS
+CL-02|Blank subject rejected|ERR 50504|ERR 50504: A subject is required.|PASS
+CL-03|Unknown customer rejected|ERR 50501|ERR 50501: Customer not found.|PASS
+CL-04|Order belonging to another customer rejected|ERR 50506|ERR 50506: Order does not exist or belongs to a different customer.|PASS
+CL-05|New case starts in NEW with a formatted case number|status=NEW;numFormat=1|status=NEW;numFormat=1|PASS
+CL-06|Creation writes status history and an audit event|history=1;events=1|history=1;events=1|PASS
+CL-07|Transition before case creation rejected|ERR 50515|ERR 50515: Transition cannot precede case creation.|PASS
+CL-08|Unknown target status rejected|ERR 50511|ERR 50511: This status transition is not allowed.|PASS

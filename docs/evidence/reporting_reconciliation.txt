@@ -1,0 +1,6 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+RP-01|Compliance view first-response counts reconcile to base tables (MEDIUM)|diff=0|diff=0|PASS
+RP-02|Detail view has exactly one row per case (no join fan-out)|diff=0|diff=0|PASS
+RP-03|Business-time durations in the detail view are exact|frBizSec=1200;resBizSec=10800|frBizSec=1200;resBizSec=10800|PASS
+RP-04|Resolution business seconds exclude approved pause time|resBizSec=7200|resBizSec=7200|PASS

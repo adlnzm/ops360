@@ -1,0 +1,11 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+AS-01|First assignment creates one current assignment|current=1;total=1|current=1;total=1|PASS
+AS-02|Reassignment closes the previous assignment and keeps history|current=1;total=2;firstClosed=1|current=1;total=2;firstClosed=1|PASS
+AS-03|Assigning to the current assignee rejected|ERR 50604|ERR 50604: The case is already assigned to this employee.|PASS
+AS-04|Assigning a resolved case rejected|ERR 50602|ERR 50602: Resolved, closed or cancelled cases cannot be assigned.|PASS
+AS-05|Escalation target must be team lead/manager|ERR 50611|ERR 50611: Escalation target must be an active team lead or manager.|PASS
+AS-06|Escalation reassigns to the lead and records the escalation|escalations=1;currentIsLead=1|escalations=1;currentIsLead=1|PASS
+AS-07|A driver cannot be assigned a customer case|ERR 50603|ERR 50603: Employee not found, inactive, or not eligible for case work.|PASS
+AS-08|Assignment before the previous one rejected|ERR 50605|ERR 50605: Assignment time precedes the current assignment or case creation.|PASS
+AS-09|Workload view reconciles to base tables|diff=0|diff=0|PASS

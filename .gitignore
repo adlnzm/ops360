@@ -1,0 +1,20 @@
+﻿# SQL Server local database files
+*.bak
+*.mdf
+*.ldf
+
+# Temporary Power BI files
+*.pbix.tmp
+
+# Local environment and user-specific files
+.env
+.env.*
+*.user
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local secrets and credentials
+secrets/
+*.secret

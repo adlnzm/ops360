@@ -1,0 +1,10 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V0-01|Initial assignment: SLAStart = creation time; deadlines on business calendar; 1 history row|start=2026-03-01 08:00:00;frDue=2026-03-01 09:00:00;resDue=2026-03-02 08:00:00;hist=1|start=2026-03-01 08:00:00;frDue=2026-03-01 09:00:00;resDue=2026-03-02 08:00:00;hist=1|PASS
+V0-02|Terminal (cancelled) case rejected|ERR 50102|ERR 50102: SLA cannot be assigned to a resolved, closed or cancelled case.|PASS
+V0-03|Duplicate SLA assignment rejected|ERR 50103|ERR 50103: An SLA is already assigned to this case.|PASS
+V0-04|No matching (inactive) policy rejected|ERR 50104|ERR 50104: No active, effective SLA policy matches the case priority.|PASS
+V0-05|Ambiguous policy match rejected|ERR 50105|ERR 50105: More than one SLA policy matches the case priority (ambiguous).|PASS
+V0-06|Case created on a non-working day: deadlines start at next opening|frDue=2026-03-08 05:00:00;resDue=2026-03-08 17:00:00|frDue=2026-03-08 05:00:00;resDue=2026-03-08 17:00:00|PASS
+V0-07|Configured holiday (Mon 2026-03-02) is skipped|resDue=2026-03-03 08:00:00|resDue=2026-03-03 08:00:00|PASS
+V0-08|Case creation time in the future rejected|ERR 50505|ERR 50505: Case creation time cannot be in the future.|PASS

@@ -1,0 +1,15 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+RF-01|Delivered late: success flag set, on-time flag NOT set, lateness measured|delivered=1;onTime=0;late=1;lateMin=60.0;attempts=1|delivered=1;onTime=0;late=1;lateMin=60.0;attempts=1|PASS
+RF-02|Delivered exactly at the promised time counts as on time|delivered=1;onTime=1;late=0;lateMin=NULL|delivered=1;onTime=1;late=0;lateMin=NULL|PASS
+RF-03|Failed delivery is an eligible completed outcome but never on time|eligible=1;delivered=0;onTime=0;failed=1;failedAttempts=1|eligible=1;delivered=0;onTime=0;failed=1;failedAttempts=1|PASS
+RF-04|In-flight delivery is excluded from the on-time denominator|eligible=0;onTime=0;status=OUT_FOR_DELIVERY|eligible=0;onTime=0;status=OUT_FOR_DELIVERY|PASS
+RF-05|Merchant on-time KPI columns reconcile to base tables|diffOnTime=0;diffElig=0|diffOnTime=0;diffElig=0|PASS
+RF-06|Action overdue only while open; completed-late action is not overdue|a1Overdue=1;a1DaysPositive=1;a2Overdue=0;a2CompletedLate=1|a1Overdue=1;a1DaysPositive=1;a2Overdue=0;a2CompletedLate=1|PASS
+RF-07|Incident fact has no fan-out: 3 cases and 2 factors give 1 row with correct counts and 2 bridge rows|rows=1;cases=3;factors=2;bridge=2|rows=1;cases=3;factors=2;bridge=2|PASS
+RF-08|Investigation status: none started|inv=NOT_STARTED;status=OPEN|inv=NOT_STARTED;status=OPEN|PASS
+RF-09|Investigation status: started, then completed|started=IN_PROGRESS;done=COMPLETED|started=IN_PROGRESS;done=COMPLETED|PASS
+RF-10|Resolution KPI: late and breached stay distinct and reconcile (MEDIUM)|diffLate=0;diffBreached=0;disjoint=0;diffOpen=0|diffLate=0;diffBreached=0;disjoint=0;diffOpen=0|PASS
+RF-11|Date dimension: weekend, working day, holiday flag, row count|fri=0;sun=1;nationalDayHoliday=1;rows=1461|fri=0;sun=1;nationalDayHoliday=1;rows=1461|PASS
+RF-12|Backlog history is reconstructed from status history (open Mar 1-2, resolved Mar 3)|d0301=1;d0302=1;d0303=0|d0301=1;d0302=1;d0303=0|PASS
+RF-13|Detail view exposes assignee and unassigned flag without fan-out|before=1;after=0;assignee=EMP-0001;rows=1|before=1;after=0;assignee=EMP-0001;rows=1|PASS

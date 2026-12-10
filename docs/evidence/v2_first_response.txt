@@ -1,0 +1,16 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V2-01|Meaningful employee email qualifies|FR=MET;at=2026-03-01 08:30:00;reason=QUALIFIES|FR=MET;at=2026-03-01 08:30:00;reason=QUALIFIES|PASS
+V2-02|Automated acknowledgement does not qualify|FR=PENDING;at=NULL;reason=AUTOMATED|FR=PENDING;at=NULL;reason=AUTOMATED|PASS
+V2-03|Unanswered outbound call does not qualify|FR=PENDING;at=NULL;reason=UNANSWERED_CALL|FR=PENDING;at=NULL;reason=UNANSWERED_CALL|PASS
+V2-04|Inbound customer message does not qualify|FR=PENDING;at=NULL;reason=INBOUND|FR=PENDING;at=NULL;reason=INBOUND|PASS
+V2-05|Earliest qualifying response retained; later duplicates ignored; earlier backfill corrects|FR=MET;at=2026-03-01 08:30:00;recorded=1;corrected=1|FR=MET;at=2026-03-01 08:30:00;recorded=1;corrected=1|PASS
+V2-06|Duplicate communication (same external reference) creates no duplicate response event|comms=1;events=1;dup=1|comms=1;events=1;dup=1|PASS
+V2-07|Qualifying response after the deadline: MET_LATE and breach closed|FR=MET_LATE;at=2026-03-01 09:30:00;breaches=1;breachStatus=CLOSED_ON_COMPLETION|FR=MET_LATE;at=2026-03-01 09:30:00;breaches=1;breachStatus=CLOSED_ON_COMPLETION|PASS
+V2-08|Response exactly at the deadline is MET (no breach)|FR=MET;at=2026-03-01 09:00:00;breaches=0|FR=MET;at=2026-03-01 09:00:00;breaches=0|PASS
+V2-09|Too-short message does not qualify|FR=PENDING;at=NULL;reason=TOO_SHORT|FR=PENDING;at=NULL;reason=TOO_SHORT|PASS
+V2-10|Internal note does not qualify|FR=PENDING;at=NULL;reason=INTERNAL_TYPE|FR=PENDING;at=NULL;reason=INTERNAL_TYPE|PASS
+V2-11|Answered outbound call qualifies|FR=MET;at=2026-03-01 08:15:00;reason=QUALIFIES|FR=MET;at=2026-03-01 08:15:00;reason=QUALIFIES|PASS
+V2-12|Response recorded before SLA assignment is picked up at assignment|FR=MET;at=2026-03-01 08:20:00;breaches=0|FR=MET;at=2026-03-01 08:20:00;breaches=0|PASS
+V2-13|Communication on a cancelled case rejected|ERR 50412|ERR 50412: Communications cannot be added to a closed or cancelled case.|PASS
+V2-14|Communication timestamp after the evaluation time rejected|ERR 50413|ERR 50413: Communication timestamp cannot be in the future.|PASS

@@ -1,0 +1,11 @@
+ScenarioId|Description|Expected|Actual|Result
+----------|-----------|--------|------|------
+V6-01|Initial snapshot|rows=1;from=2026-03-01 08:00:00;to=NULL;prev=NULL;fr=60;res=780;frDue=2026-03-01 09:00:00;resDue=2026-03-02 08:00:00;cur=1|rows=1;from=2026-03-01 08:00:00;to=NULL;prev=NULL;fr=60;res=780;frDue=2026-03-01 09:00:00;resDue=2026-03-02 08:00:00;cur=1|PASS
+V6-02|After a change: previous/replacement links and effective timestamps|rows=2;row1To=2026-03-01 10:00:00;row2From=2026-03-01 10:00:00;row2Prev=row1;cur=row2|rows=2;row1To=2026-03-01 10:00:00;row2From=2026-03-01 10:00:00;row2Prev=row1;cur=row2|PASS
+V6-03|Two sequential changes stay chronological with exactly one open row|rows=3;openRows=1;gaps=0|rows=3;openRows=1;gaps=0|PASS
+V6-04|Out-of-order (earlier) change rejected after a later one|ERR 50210|ERR 50210: Effective time must be after the current policy-history row became effective.|PASS
+V6-05|Breach attribution: first-response breach before change -> old row; resolution breach after change -> new row|frBreachHist=row1;resBreachHist=row2|frBreachHist=row1;resBreachHist=row2|PASS
+V6-06|A breach that occurred before the change time is recorded by the change against the OLD row|frBreachHist=row1|frBreachHist=row1|PASS
+V6-07|Historical deadline interpretation: snapshots keep the deadline at the time; Original* never changes|row1ResDue=2026-03-02 08:00:00;row2ResDue=2026-03-01 16:00:00;origResDue=2026-03-02 08:00:00;curResDue=2026-03-01 16:00:00|row1ResDue=2026-03-02 08:00:00;row2ResDue=2026-03-01 16:00:00;origResDue=2026-03-02 08:00:00;curResDue=2026-03-01 16:00:00|PASS
+V6-08|Calendar consistency across history rows|mismatch=0|mismatch=0|PASS
+V6-09|Database blocks a second open history row|ERR 2601|ERR 2601: Cannot insert duplicate key row in object 'sla.CaseSLAPolicyHistory' with unique index 'UX_CSPH_Current'. The duplicate key value is (250).|PASS
