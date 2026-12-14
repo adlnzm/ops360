@@ -1,5 +1,6 @@
 # ServiceOps360 (clean-room rebuild) - 0.2.0 Enhanced Demo
 
+![ServiceOps360 Operational Intelligence Dashboard](images/cover.png)
 Service-operations platform: customer cases, SLA engine on a Qatar business calendar, communications, incidents / root cause,
 workforce assignment, merchant and delivery operations, reporting views, Power BI and Power Platform specifications.
 
